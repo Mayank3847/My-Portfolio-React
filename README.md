@@ -1,12 +1,26 @@
-# React + Vite
+# Mayank Shekhar — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of **Mayank Shekhar**, Software Engineer at Ethara AI and Full Stack (MERN) developer.
 
-Currently, two official plugins are available:
+## Sections
+Home · About · Experience · Skills · Projects · Education · Achievements · Contact
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech stack
+- React 19 + Vite 7
+- Plain CSS design system in `src/styles/global.css` (mobile-first, 320px → 1440px+)
+- react-typed, react-icons, lucide-react, Font Awesome
+- EmailJS (`@emailjs/browser`) for the contact form
+- Deployed on Netlify (`netlify.toml`)
 
-## Expanding the ESLint configuration
+## Run locally
+```bash
+npm install
+npm run dev      # start dev server
+npm run build    # production build into dist/
+npm run preview  # preview the production build
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Updating content
+- **Resume:** replace `public/Mayank_Shekhar_Resume.pdf` (keep the same filename).
+- **All personal details, experience, skills, education, achievements:** `src/data/profile.js`
+- **Projects:** `src/data/projects.js` (category: fullstack | frontend | mini, `featured: true` to pin)

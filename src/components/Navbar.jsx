@@ -1,66 +1,86 @@
-import React, { useState } from "react";
-import "../styles/navbar.css";
+import React, { useEffect, useRef, useState } from "react";
+import { navLinks, profile } from "../data/profile";
+import useActiveSection from "../hooks/useActiveSection";
+
+const sectionIds = ["home", ...navLinks.map((l) => l.id)];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const active = useActiveSection(sectionIds);
+  const progressRef = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Lock page scroll while the mobile menu is open; close it on Escape.
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
+
+  const close = () => setMenuOpen(false);
 
   return (
-    <nav className="navbar">
-      <div className="nav-container">
-        {/* Logo / Name */}
-        <a href="#home" className="nav-logo">
-          <span className="logo-text">Mayank Shekhar</span>
+    <header className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
+      <nav className="navbar__inner container" aria-label="Main navigation">
+        <a href="#home" className="navbar__logo" onClick={close} aria-label="Mayank Shekhar — home">
+          <span className="navbar__mark">MS</span>
+          <span className="navbar__name">{profile.name}</span>
         </a>
 
-        {/* Mobile Menu Toggle (Hamburger) */}
-        <div
-          className={`nav-toggle ${menuOpen ? "open" : ""}`}
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-
-        {/* Navigation Links */}
-        <ul className={`nav-links ${menuOpen ? "open" : ""}`}>
-          <li>
-            <a href="#home" onClick={() => setMenuOpen(false)}>
-              Home
-            </a>
-          </li>
-          <li>
-            <a href="#about" onClick={() => setMenuOpen(false)}>
-              About
-            </a>
-          </li>
-          <li>
-            <a href="#education" onClick={() => setMenuOpen(false)}>
-              Education
-            </a>
-          </li>
-          <li>
-            <a href="#skills" onClick={() => setMenuOpen(false)}>
-              Skills
-            </a>
-          </li>
-          <li>
-            <a href="#projects" onClick={() => setMenuOpen(false)}>
-              Projects
-            </a>
-          </li>
-          <li>
-            <a href="#extracurriculars" onClick={() => setMenuOpen(false)}>
-              Extracurriculars
-            </a>
-          </li>
-          <li>
-            <a href="#contact" onClick={() => setMenuOpen(false)}>
-              Contact
+        <ul className={`navbar__links ${menuOpen ? "is-open" : ""}`}>
+          {navLinks.map((link) => (
+            <li key={link.id}>
+              <a
+                href={`#${link.id}`}
+                className={active === link.id ? "is-active" : ""}
+                onClick={close}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+          <li className="navbar__resume-mobile">
+            <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn--primary" onClick={close}>
+              <i className="fas fa-file-arrow-down"></i> Resume
             </a>
           </li>
         </ul>
-      </div>
-    </nav>
+
+        <div className="navbar__actions">
+          <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn--outline btn--sm navbar__resume">
+            <i className="fas fa-file-lines"></i> Resume
+          </a>
+          <button
+            type="button"
+            className={`navbar__toggle ${menuOpen ? "is-open" : ""}`}
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+      <div className="scroll-progress" ref={progressRef} aria-hidden="true"></div>
+      {menuOpen && <div className="navbar__backdrop" onClick={close} aria-hidden="true"></div>}
+    </header>
   );
 }

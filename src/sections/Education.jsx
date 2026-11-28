@@ -1,86 +1,41 @@
 import React from "react";
-import "../styles/education.css";
-
-const educationData = [
-  {
-    title: "GRADUATION",
-    subtitle: "Bachelor of Technology in Computer Science",
-    duration: "October 2023-Present",
-    institution: "Galgotias University, Greater Noida",
-    details: [
-      "Year: 6th Semester",
-      "Current CGPA: 7.75 / 10",
-      "Relevant Courses: DSA, Java, Web Development",
-      "Top Skills: HTML, DSA Using Java"
-    ],
-    position: "left"
-  },
-  {
-    title: "DIPLOMA",
-    subtitle: "Diploma in Engineering (CSE)",
-    duration: "August 2020-September 2023",
-    institution: "Government Polytechnic Barauni Begusarai",
-    details: [
-      "CGPA: 8.3",
-      "Subjects: Web Development, Software Engineering, Python",
-      "Top Skills: HTML, CSS",
-      "Sports: Captain in Cricket, Vice-Captain in Volleyball"
-    ],
-    position: "right"
-  },
-  {
-    title: "CLASS 12",
-    subtitle: "Senior Secondary Education",
-    duration: "June 2018-March 2020",
-    institution: "Subhash International School, Gaya",
-    details: [
-      "Session: 2018-2020",
-      "Percentage: 59%",
-      "Subjects: Math, Physics, Chemistry"
-    ],
-    position: "left"
-  },
-  {
-    title: "CLASS 10",
-    subtitle: "Secondary Education",
-    duration: "April 2017-March2018",
-    institution: "D.A.V. Public School, Gaya",
-    details: [
-      "Session: 2017-2018",
-      "Percentage: 78%",
-      "Athlete: Runner (1500m, 3000m)"
-    ],
-    position: "right"
-  }
-];
+import Reveal from "../components/Reveal";
+import SectionHeading from "../components/SectionHeading";
+import { education } from "../data/profile";
 
 export default function Education() {
   return (
-    <section id="education" className="education">{/* Added id here */}
-      <h2 className="section-title">EDUCATION</h2>
-      <div className="timeline">
-        {educationData.map((edu, index) => (
-          <div key={index} className={`timeline-item ${edu.position}`}>
-            <div className="timeline-dot"></div>
-            <div className="timeline-content">
-              <div className="education-header">
-                <h3 className="education-title">{edu.title}</h3>
-                <p className="education-duration">{edu.duration}</p>
+    <section id="education" className="section">
+      <div className="container">
+        <SectionHeading index="05" eyebrow="Education" title="Academic background" />
+
+        <div className="edu-grid">
+          {education.map((edu, i) => (
+            <Reveal key={edu.level} as="article" className="card edu-card" delay={(i % 2) * 90}>
+              <div className="edu-card__top">
+                <span className="badge">{edu.level}</span>
+                <span className="edu-card__duration">
+                  <i className="far fa-calendar"></i> {edu.duration}
+                </span>
               </div>
-              <div className="education-body">
-                <h4 className="education-subtitle">{edu.subtitle}</h4>
-                <p className="education-institution">{edu.institution}</p>
-                <div className="education-details">
-                  {edu.details.map((detail, detailIndex) => (
-                    <p key={detailIndex} className="detail-item">
-                      {detail}
-                    </p>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        ))}
+              <h3 className="edu-card__degree">{edu.degree}</h3>
+              <p className="edu-card__school">
+                {edu.institution}
+                <span>
+                  <i className="fas fa-location-dot"></i> {edu.place}
+                </span>
+              </p>
+              <p className="edu-card__score">
+                <i className="fas fa-award"></i> {edu.score}
+              </p>
+              <ul className="edu-card__details">
+                {edu.details.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
